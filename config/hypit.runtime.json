@@ -1,0 +1,19 @@
+{
+  "format": "hypit.runtime-local@1",
+  "dataRoot": ".hypit/runtimes/local",
+  "credentials": {
+    "local": { "use": "@hypit/credential-store-local" }
+  },
+  "endpoints": {
+    "zhenzhen.muse": {
+      "use": "hypit-provider-zhenzhen-muse",
+      "config": {
+        "baseUrl": "https://api.seedance.nz",
+        "apiKey": { "store": "local", "key": "seedance.apiKey" },
+        "concurrency": 2,
+        "pollIntervalMs": 5000
+      }
+    }
+  },
+  "bindings": {}
+}

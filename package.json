@@ -1,0 +1,49 @@
+{
+  "name": "hypit-provider-zhenzhen-muse",
+  "version": "0.1.0",
+  "description": "Reusable Hypit Runtime Endpoint Provider for Zhenzhen/Muse video and image generation on api.seedance.nz",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "hypit": {
+    "activation": "./dist/activation.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./translate": {
+      "types": "./dist/translate.d.ts",
+      "import": "./dist/translate.js"
+    },
+    "./activation": "./dist/activation.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "config",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --import tsx --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@hypit/generation": "^0.1.0",
+    "@hypit/hypit": "^0.3.7",
+    "@hypit/runtime-local": "^0.1.1"
+  },
+  "devDependencies": {
+    "@hypit/generation": "0.1.0",
+    "@hypit/hypit": "0.3.7",
+    "@hypit/runtime-local": "0.1.1",
+    "typescript": "5.9.3",
+    "tsx": "4.21.0"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "license": "UNLICENSED"
+}
